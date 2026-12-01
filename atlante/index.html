@@ -1112,6 +1112,29 @@ function filterBar(state, opts){
 }
 function applyFilters(list, st){ let l = list; if(st.g) l = l.filter(e=>genres(e).includes(st.g)); if(st.d) l = l.filter(e=>decade(e) === +st.d); if(st.mp) l = l.filter(e=>e._mp); return l.slice().sort((SORTS[st.o] || SORTS.fama)[1]); }
 
+/* ---------- Sempre aggiornata: a ogni apertura l'app controlla se c'è una versione nuova (o dati nuovi della notte) e si ricarica da sola ----------
+   - appena aperta (primi 15 secondi) o mentre è in sottofondo: si ricarica subito, senza che l'utente se ne accorga;
+   - se la stai usando: niente interruzioni, si aggiorna appena torni all'app;
+   - tornando all'app dopo più di 10 minuti si riparte sempre da una pagina fresca (niente «vecchia sessione»). */
+function startFresh(){
+  const T0 = Date.now() - performance.now(); let had = !!navigator.serviceWorker.controller, hiddenAt = 0, pending = false;
+  const reloadNow = () => { try{ const last = +sessionStorage.getItem('app-ricarica') || 0; if(Date.now() - last < 30000) return; sessionStorage.setItem('app-ricarica', String(Date.now())); }catch(e){} location.reload(); };
+  const soon = () => Date.now() - T0 < 15000 || document.hidden;
+  const news = () => { if(soon()) reloadNow(); else if(!pending){ pending = true; toast('Ci sono novità: l\'app si aggiorna appena ci torni'); } };
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg=>{
+    const check = () => reg.update().catch(()=>{}); check();
+    document.addEventListener('visibilitychange', ()=>{
+      if(document.hidden){ hiddenAt = Date.now(); return; }
+      if(pending || (hiddenAt && Date.now() - hiddenAt > 10 * 60e3)) return reloadNow();
+      check(); });
+    window.addEventListener('pageshow', ev=>{ if(ev.persisted && (pending || Date.now() - T0 > 10 * 60e3)) reloadNow(); });
+  }).catch(()=>{});
+  navigator.serviceWorker.addEventListener('controllerchange', ()=>{ if(had) news(); had = true; });   // versione nuova dell'app (la prima installazione no)
+  FRESH.news = news; if(FRESH.early) news();   // indici della notte cambiati (il messaggio può arrivare già mentre l'app si avvia)
+}
+const FRESH = { early: false, news: null };
+if('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('message', ev=>{ if(ev.data === 'dati-nuovi'){ if(FRESH.news) FRESH.news(); else FRESH.early = true; } });
+
 /* ---------- Pagine ---------- */
 const V = () => $('view');
 function setNav(k){ document.querySelectorAll('[data-nav]').forEach(a=>a.toggleAttribute('aria-current', a.dataset.nav === k)); if(k) document.querySelectorAll(`[data-nav="${k}"]`).forEach(a=>a.setAttribute('aria-current', 'page'));
@@ -2556,7 +2579,7 @@ async function boot(){
   fetchNovita().then(()=>{ if(!location.hash || location.hash === '#') viewHome(); else if(/^#lista\/(novita|nuove)/.test(location.hash)) route(); }).catch(()=>{});
   checkIndia(homeCandidates()).then(ch=>{ if(ch && (!location.hash || location.hash === '#')) viewHome(); }).catch(()=>{});
   fetchMonth().then(()=>{ if(!location.hash || location.hash === '#') viewHome(); else if(/^#lista\/mese/.test(location.hash)) route(); }).catch(()=>{});
-  if('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker' in navigator && location.protocol === 'https:') startFresh();
   window.__ready = true;
 }
 boot();
