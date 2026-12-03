@@ -57,35 +57,28 @@ html.miami .hero{box-shadow:0 0 0 1px rgba(255,79,163,.35), 0 0 30px rgba(255,79
 @media (prefers-reduced-motion:reduce){ html.miami .top{box-shadow:none;} }
 html.tv.miami body::after{display:none;}
 
-/* ---------- 🎄 Tema "Natale": abeti di notte, oro e rosso mirtillo, una fila di lucine sotto l'intestazione ---------- */
-html.natale{--ink:#0D1916; --s1:#13231E; --s2:#1A2E27; --s3:#223A31; --line:#2F4A3F; --paper:#F8F2E4; --paper2:#D3C8B0; --paper3:#968B71;
-  --chart:#E8C468; --chart2:#C29A43; --amber:#E2485C; --amber2:#F39A8F; --mix:#E8C468; --pos:#7FD39A;}
-html.natale body{background:radial-gradient(110% 60% at 50% -12%, rgba(232,196,104,.13), transparent 60%), radial-gradient(70% 50% at 100% 0%, rgba(226,72,92,.10), transparent 60%), var(--ink); background-attachment:fixed;}
-html.natale body::after{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.35;
-  background-image:radial-gradient(1.4px 1.4px at 20px 30px, #fff 60%, transparent 61%), radial-gradient(1px 1px at 90px 110px, #fff 60%, transparent 61%), radial-gradient(1.2px 1.2px at 150px 60px, #fff 60%, transparent 61%), radial-gradient(1px 1px at 60px 170px, #fff 60%, transparent 61%);
-  background-size:190px 200px; -webkit-mask-image:linear-gradient(#000, transparent 70%); mask-image:linear-gradient(#000, transparent 70%);}
-html.natale .top::before{background:linear-gradient(90deg, rgba(10,40,30,.92) 0%, rgba(18,52,38,.9) 45%, rgba(70,18,28,.9) 100%);}
-html.natale .top{background:transparent; border-bottom:1px solid rgba(232,196,104,.35);}
+/* ---------- 🎄 Tema "Natale", sobrio: la stessa app di sempre con una luce calda. Oro champagne al posto dell'azzurro,
+   un filo di lucine bianche calde sotto l'intestazione (ferme, con un respiro lento), qualche fiocco nella vetrina ---------- */
+html.natale{--ink:#0E1314; --s1:#151C1D; --s2:#1B2526; --s3:#243031; --line:#2E3A3B; --paper:#F1EBDF; --paper2:#BDB5A6; --paper3:#8C8577;
+  --chart:#D9B872; --chart2:#A98C4E; --amber:#D9B872; --amber2:#ECD49E; --mix:#D9B872; --pos:#86C79C;}
+html.natale body{background:radial-gradient(80% 42% at 50% -8%, rgba(217,184,114,.075), transparent 70%), var(--ink); background-attachment:fixed;}
+html.natale .top{border-bottom:1px solid transparent; border-image:linear-gradient(90deg, transparent, rgba(217,184,114,.45) 18%, rgba(217,184,114,.45) 82%, transparent) 1;}
 .lucine{display:none;}
-html.natale .lucine{display:block; position:absolute; left:0; right:0; bottom:-9px; height:16px; pointer-events:none; z-index:2;
-  background:linear-gradient(rgba(20,30,24,.9), rgba(20,30,24,.9)) 0 3px/100% 1.5px no-repeat;}
-html.natale .lucine i{position:absolute; inset:0; animation:accendi 4.8s ease-in-out infinite; will-change:opacity, filter;}
-html.natale .lucine i:nth-child(1){background:radial-gradient(circle 4.5px at 8px 8px, #FFF1F1 0 1.5px, #FF4D5A 2.5px 4.5px, transparent 5px) 0 0/64px 16px repeat-x; --g:255,77,90; animation-delay:0s;}
-html.natale .lucine i:nth-child(2){background:radial-gradient(circle 4.5px at 24px 10px, #FFFBE6 0 1.5px, #FFC93C 2.5px 4.5px, transparent 5px) 0 0/64px 16px repeat-x; --g:255,201,60; animation-delay:-1.2s;}
-html.natale .lucine i:nth-child(3){background:radial-gradient(circle 4.5px at 40px 8px, #EFFFF5 0 1.5px, #3EE07F 2.5px 4.5px, transparent 5px) 0 0/64px 16px repeat-x; --g:62,224,127; animation-delay:-2.4s;}
-html.natale .lucine i:nth-child(4){background:radial-gradient(circle 4.5px at 56px 10px, #EEF8FF 0 1.5px, #4FB3FF 2.5px 4.5px, transparent 5px) 0 0/64px 16px repeat-x; --g:79,179,255; animation-delay:-3.6s;}
-@keyframes accendi{ 0%, 100%{ opacity:.8; filter:drop-shadow(0 0 2px rgba(var(--g), .7)); } 50%{ opacity:1; filter:drop-shadow(0 0 3px rgba(var(--g), .95)) drop-shadow(0 0 6px rgba(var(--g), .45)); } }
+html.natale .lucine{display:block; position:absolute; left:0; right:0; bottom:-4px; height:8px; pointer-events:none; z-index:2;
+  -webkit-mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image:linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);}
+html.natale .lucine i{position:absolute; inset:0; animation:respiro 7s ease-in-out infinite;}
+html.natale .lucine i:nth-child(1){background:radial-gradient(circle 3.4px at 4px 4px, #FFF6E2 0 1.2px, rgba(255,214,150,.5) 1.8px, transparent 3.4px) 0 0/64px 8px repeat-x; animation-delay:0s;}
+html.natale .lucine i:nth-child(2){background:radial-gradient(circle 3.4px at 36px 4px, #FFF6E2 0 1.2px, rgba(255,214,150,.5) 1.8px, transparent 3.4px) 0 0/64px 8px repeat-x; animation-delay:-3.5s;}
+html.natale .lucine i:nth-child(n+3){display:none;}
+@keyframes respiro{ 0%, 100%{ opacity:.55; } 50%{ opacity:1; } }
 html.natale .top-in{position:relative; z-index:1;}
-html.natale .brand b{color:#FFF8EA; text-shadow:0 0 8px rgba(232,196,104,.65), 0 0 20px rgba(232,196,104,.3);}
-html.natale .brand .rose{border-color:#E8C468; box-shadow:0 0 10px rgba(232,196,104,.6);}
-html.natale .brand .rose::before, html.natale .brand .rose::after{background:#E2485C;}
-html.natale .search input{background:rgba(13,25,22,.6); border-color:rgba(248,242,228,.22);}
-html.natale h2.sec, html.natale h1.pg{text-shadow:0 0 14px rgba(232,196,104,.22);}
-html.natale .btn.amber, html.natale .btn.primary{box-shadow:0 0 14px rgba(226,72,92,.4);}
-html.natale .hero{box-shadow:0 0 0 1px rgba(232,196,104,.3), 0 0 30px rgba(232,196,104,.12);}
-@media (max-width:760px){ html.natale .nav{border-top-color:rgba(232,196,104,.4);} }
-@media (prefers-reduced-motion:reduce){ html.natale .lucine i{animation:none; opacity:1;} }
-html.tv.natale body::after{display:none;} html.tv.natale .lucine i{animation:none; opacity:1;}
+html.natale .brand .rose{border-color:#D9B872;} html.natale .brand .rose::before, html.natale .brand .rose::after{background:#D9B872;}
+html.natale .btn.amber, html.natale .btn.primary{color:#17130B;}
+html.natale .hero{box-shadow:0 0 0 1px rgba(217,184,114,.20), 0 24px 60px -30px rgba(0,0,0,.6);}
+html.natale .hero-snow i{background:#FFF8EC;}
+@media (max-width:760px){ html.natale .nav{border-top-color:rgba(217,184,114,.28);} }
+@media (prefers-reduced-motion:reduce){ html.natale .lucine i{animation:none; opacity:.85;} }
+html.tv.natale .lucine i{animation:none; opacity:.85;}
 /* ---------- 📺 Modalità TV: da leggere dal divano, con il telecomando ---------- */
 html.tv{font-size:calc(20px * var(--k, 1));}
 html.tv body{font-size:calc(20px * var(--k, 1));}
@@ -1262,8 +1255,8 @@ function heroFill(slide){   // di cosa parla, senza anticipazioni: l'inizio dell
 }
 function snowHTML(){   // ❄ a Natale, qualche fiocco che scende dentro la vetrina, dietro al titolo. Non sul televisore; fermo se il dispositivo chiede meno animazioni
   try{ if(TV || periodKey(new Date()) !== 'natale') return ''; let h = '';
-    for(let i = 0; i < 18; i++){ const r = k => { const x = Math.sin((i + 1) * 12.9898 * k) * 43758.5453; return x - Math.floor(x); }, sz = 2 + Math.round(r(1) * 3);
-      h += `<i style="left:${(r(2) * 100).toFixed(1)}%; width:${sz}px; height:${sz}px; --o:${(0.35 + r(3) * 0.5).toFixed(2)}; --dx:${Math.round(r(4) * 70 - 35)}px; animation-duration:${(9 + r(5) * 10).toFixed(1)}s; animation-delay:-${(r(6) * 18).toFixed(1)}s"></i>`; }
+    for(let i = 0; i < 12; i++){ const r = k => { const x = Math.sin((i + 1) * 12.9898 * k) * 43758.5453; return x - Math.floor(x); }, sz = 2 + Math.round(r(1) * 2);
+      h += `<i style="left:${(r(2) * 100).toFixed(1)}%; width:${sz}px; height:${sz}px; --o:${(0.22 + r(3) * 0.33).toFixed(2)}; --dx:${Math.round(r(4) * 70 - 35)}px; animation-duration:${(9 + r(5) * 10).toFixed(1)}s; animation-delay:-${(r(6) * 18).toFixed(1)}s"></i>`; }
     return `<div class="hero-snow" aria-hidden="true">${h}</div>`;
   }catch(err){ return ''; }
 }
